@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>net</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+       background:#0b1120;color:#e2e8f0;font:14px/1.9 "Consolas","Microsoft YaHei",monospace}
+  .box{padding:28px 34px;border:1px solid #1f2937;border-radius:14px;background:#111827}
+  .k{color:#64748b}
+  code{font-size:16px;color:#5eead4}
+  a{color:#475569;font-size:12px;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="box">
+  <div><span class="k">network </span><code id="net">…</code></div>
+  <div><span class="k">password</span> <code id="pwd">…</code></div>
+  <p><a href="net.txt">net.txt</a></p>
+</div>
+<script>
+fetch('net.txt', { cache: 'no-store' })
+  .then(r => r.text())
+  .then(t => {
+    const lines = t.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+    document.getElementById('net').textContent = lines[0] || '(empty)';
+    document.getElementById('pwd').textContent = lines[1] || '(empty)';
+  })
+  .catch(() => { document.getElementById('net').textContent = 'fetch failed'; });
+</script>
+</body>
+</html>
